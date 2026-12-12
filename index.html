@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone（iOS）からR18サーバーに参加する方法</title>
+  <style>
+    :root {
+      --bg: #1e1f22;
+      --card-bg: #2b2d31;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --text: #dbdee1;
+      --text-muted: #949ba4;
+      --white: #ffffff;
+      --border: #3f4147;
+      --danger-bg: #3c2429;
+      --danger-border: #da373c;
+      --warning-text: #f0b232;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background-color: #111214;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      color: var(--white);
+    }
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: var(--white);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .alert-box {
+      background-color: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .alert-box strong.alert-title {
+      color: var(--white);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .age-notice {
+      color: var(--warning-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .step-badge {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .card a {
+      color: #7983f5;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .card a:hover {
+      color: var(--white);
+    }
+    .path-highlight {
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      color: #57f287;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .card ul {
+      margin-left: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .toggle-ui {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #111214;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .toggle-switch {
+      width: 40px;
+      height: 22px;
+      background-color: #23a55a;
+      border-radius: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      background-color: white;
+      border-radius: 50%;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="lang-bar">
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-btn active" data-lang="ja">JP</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">CN</button>
+    </div>
+  </div>
+
+  <header>
+    <h1 id="title">iOSからR18サーバーに参加する方法</h1>
+    <p class="subtitle" id="subtitle">iPhoneアプリ版から入れない場合の対処ガイド</p>
+  </header>
+
+  <div class="alert-box">
+    <strong class="alert-title" id="alert-title">⚠️ なぜDiscordサーバーに入れないの？</strong>
+    <span id="alert-body">Apple（iOS）の利用規約により、iPhoneアプリから直接年齢制限（R18）サーバーへアクセスすることが初期状態で制限されているためです。この制限を解除するには、参加者自身が<strong>SafariやChromeなどの「ブラウザ」または「PC」</strong>から設定を変更する必要があります。</span>
+  </div>
+
+  <div class="age-notice" id="age-notice">
+    ※18歳未満のアカウントは本設定を行ってもアクセスできません。
+  </div>
+
+  <div class="steps-container">
+
+    <div class="card">
+      <span class="step-badge">STEP 1</span>
+      <h2 id="step1-title">ブラウザ版Discordにログインする</h2>
+      <p id="step1-desc">スマホのSafariやGoogle Chromeを開き、<a id="step1-link" href="https://discord.com/app" target="_blank" rel="noopener noreferrer">ブラウザ版Discord（https://discord.com/app）</a>にアクセスしてログインします。</p>
+      <ul>
+        <li id="step1-note">自動でアプリが開いてしまう場合は、リンクを長押しして「新規タブで開く」を選択してください。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">STEP 2</span>
+      <h2 id="step2-title">ユーザー設定（歯車マーク）を開く</h2>
+      <p id="step2-desc">画面左下、または左上のメニューから自分のアイコン横にある <strong>歯車アイコン（ユーザー設定）</strong> をタップします。</p>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">STEP 3</span>
+      <h2 id="step3-title">「メッセージの権限」を開く</h2>
+      <p id="step3-desc">設定メニュー一覧から該当の項目へ移動します。</p>
+      <div class="path-highlight" id="step3-path">
+        ユーザー設定 ＞ <strong>メッセージの権限</strong>
+      </div>
+      <ul>
+        <li id="step3-note">アカウントのバージョンによって「プライバシー・安全」の中に「メッセージの権限」タブがある構成になっています。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">STEP 4</span>
+      <h2 id="step4-title">iOS許可設定を「オン」にする</h2>
+      <p id="step4-desc">一覧内にある以下の項目を探し、スイッチを<strong>有効（緑色）</strong>にします。</p>
+      <div class="toggle-ui">
+        <div class="toggle-switch"></div>
+        <span><strong id="step4-toggle">iOSで年齢制限のあるサーバーへのアクセスを許可する</strong></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">STEP 5</span>
+      <h2 id="step5-title">アプリを再起動する</h2>
+      <p id="step5-desc1">iPhoneのDiscordアプリを一度画面下からスワイプして<strong>完全終了（タスクキル）</strong>し、再度開き直してください。</p>
+      <p id="step5-desc2">設定が反映され、サーバーに参加・閲覧できるようになります。</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p><span id="footer-label">公式サポート:</span> <a id="footer-link" href="https://support.discord.com/hc/ja/articles/1500005292701-%E5%B9%B4%E9%BD%A2%E5%88%B6%E9%99%90%E3%81%AE%E3%81%82%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AB%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%AEFAQ" target="_blank" rel="noopener noreferrer">Discordヘルプセンター</a></p>
+  </footer>
+</div>
+
+<script>
+  const translations = {
+    ja: {
+      pageTitle: "iPhone（iOS）からR18サーバーに参加する方法",
+      title: "iOSからR18サーバーに参加する方法",
+      subtitle: "iPhoneアプリ版から入れない場合の対処ガイド",
+      alertTitle: "⚠️ なぜDiscordサーバーに入れないの？",
+      alertBody: "Apple（iOS）の利用規約により、iPhoneアプリから直接年齢制限（R18）サーバーへアクセスすることが初期状態で制限されているためです。この制限を解除するには、参加者自身が<strong>SafariやChromeなどの「ブラウザ」または「PC」</strong>から設定を変更する必要があります。",
+      ageNotice: "※18歳未満のアカウントは本設定を行ってもアクセスできません。",
+      step1Title: "ブラウザ版Discordにログインする",
+      step1DescPrefix: "スマホのSafariやGoogle Chromeを開き、",
+      step1LinkText: "ブラウザ版Discord（https://discord.com/app）",
+      step1DescSuffix: "にアクセスしてログインします。",
+      step1Note: "自動でアプリが開いてしまう場合は、リンクを長押しして「新規タブで開く」を選択してください。",
+      step2Title: "ユーザー設定（歯車マーク）を開く",
+      step2Desc: "画面左下、または左上のメニューから自分のアイコン横にある <strong>歯車アイコン（ユーザー設定）</strong> をタップします。",
+      step3Title: "「メッセージの権限」を開く",
+      step3Desc: "設定メニュー一覧から該当の項目へ移動します。",
+      step3Path: "ユーザー設定 ＞ <strong>メッセージの権限</strong>",
+      step3Note: "アカウントのバージョンによって「プライバシー・安全」の中に「メッセージの権限」タブがある構成になっています。",
+      step4Title: "iOS許可設定を「オン」にする",
+      step4Desc: "一覧内にある以下の項目を探し、スイッチを<strong>有効（緑色）</strong>にします。",
+      step4Toggle: "iOSで年齢制限のあるサーバーへのアクセスを許可する",
+      step5Title: "アプリを再起動する",
+      step5Desc1: "iPhoneのDiscordアプリを一度画面下からスワイプして<strong>完全終了（タスクキル）</strong>し、再度開き直してください。",
+      step5Desc2: "設定が反映され、サーバーに参加・閲覧できるようになります。",
+      footerLabel: "公式サポート:",
+      footerLinkText: "Discordヘルプセンター",
+      footerLinkHref: "https://support.discord.com/hc/ja/articles/1500005292701-%E5%B9%B4%E9%BD%A2%E5%88%B6%E9%99%90%E3%81%AE%E3%81%82%E3%82%8B%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AB%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%AEFAQ"
+    },
+    en: {
+      pageTitle: "How to Join Age-Restricted (18+) Servers on iPhone (iOS)",
+      title: "How to Join 18+ Servers on iOS",
+      subtitle: "Troubleshooting guide when you cannot access a server from the iPhone app",
+      alertTitle: "⚠️ Why can't I join this Discord server?",
+      alertBody: "Due to Apple (iOS) App Store guidelines, access to age-restricted (18+/NSFW) servers is blocked by default in the iOS app. To lift this restriction, you need to change a setting via a <strong>web browser (such as Safari or Chrome) or on a PC</strong>.",
+      ageNotice: "* Accounts registered under age 18 cannot access age-restricted servers even after enabling this setting.",
+      step1Title: "Log in to Discord in a Web Browser",
+      step1DescPrefix: "Open Safari or Google Chrome on your phone, go to ",
+      step1LinkText: "Discord Web (https://discord.com/app)",
+      step1DescSuffix: ", and log in.",
+      step1Note: "If the Discord app opens automatically, press and hold the link and select \"Open in New Tab\".",
+      step2Title: "Open User Settings (Gear Icon)",
+      step2Desc: "Tap the <strong>Gear Icon (User Settings)</strong> next to your profile avatar in the bottom-left corner (or top-left menu).",
+      step3Title: "Open \"Content & Social\" / \"Message Requests\"",
+      step3Desc: "Navigate to the corresponding section in the settings menu.",
+      step3Path: "User Settings ＞ <strong>Content & Social</strong> (or <strong>Privacy & Safety</strong>)",
+      step3Note: "Depending on your app/account version, this option is located under \"Content & Social\" or \"Privacy & Safety\".",
+      step4Title: "Turn ON the iOS Access Option",
+      step4Desc: "Find the option below in the list and toggle the switch <strong>ON (Green)</strong>.",
+      step4Toggle: "Allow access to age-restricted servers on iOS",
+      step5Title: "Restart the Discord App",
+      step5Desc1: "Swipe up from the bottom of your iPhone screen to <strong>force close</strong> the Discord app, then reopen it.",
+      step5Desc2: "Your settings will be updated, and you will now be able to join and view the server.",
+      footerLabel: "Official Support:",
+      footerLinkText: "Discord Help Center",
+      footerLinkHref: "https://support.discord.com/hc/en-us/articles/1500005292701-Age-Restricted-Server-FAQ"
+    },
+    zh: {
+      pageTitle: "如何从 iPhone (iOS) 加入年龄限制（R18）服务器",
+      title: "如何从 iOS 加入 R18 服务器",
+      subtitle: "无法通过 iPhone 版 Discord 应用进入服务器时的解决指南",
+      alertTitle: "⚠️ 为什么无法进入 Discord 服务器？",
+      alertBody: "由于 Apple (iOS) 的应用商店政策，iPhone 版 Discord 默认限制直接访问年龄限制（R18/NSFW）服务器。要解除此限制，需要您本人通过 <strong>Safari、Chrome 等手机浏览器或电脑端</strong>更改设置。",
+      ageNotice: "※ 未满 18 周岁的账号即使开启此设置也无法访问。",
+      step1Title: "登录网页版 Discord",
+      step1DescPrefix: "打开手机上的 Safari 或 Google Chrome，访问 ",
+      step1LinkText: "网页版 Discord (https://discord.com/app)",
+      step1DescSuffix: " 并登录您的账号。",
+      step1Note: "如果系统自动跳转打开了 Discord 应用，请长按链接并选择“在新标签页中打开”。",
+      step2Title: "打开用户设置（齿轮图标）",
+      step2Desc: "在界面左下角（或左上角菜单）点击您头像旁边的<strong>齿轮图标（用户设置）</strong>。",
+      step3Title: "打开“消息权限”（或“隐私与安全”）",
+      step3Desc: "在设置菜单列表中进入对应的选项。",
+      step3Path: "用户设置 ＞ <strong>消息权限</strong>（或 <strong>内容与社交</strong> / <strong>隐私与安全</strong>）",
+      step3Note: "根据账号版本不同，“消息权限”选项卡可能位于“隐私与安全”或“内容与社交”菜单中。",
+      step4Title: "开启 iOS 访问权限开关",
+      step4Desc: "在列表中找到以下选项，并将开关切换为<strong>开启（绿色）</strong>。",
+      step4Toggle: "允许在 iOS 上访问年龄限制服务器",
+      step5Title: "重启 Discord 应用",
+      step5Desc1: "从 iPhone 屏幕底部向上滑动以<strong>彻底关闭（后台划掉）</strong> Discord 应用，然后重新打开。",
+      step5Desc2: "设置生效后，您即可正常加入并浏览服务器。",
+      footerLabel: "官方支持:",
+      footerLinkText: "Discord 帮助中心",
+      footerLinkHref: "https://support.discord.com/hc/zh-tw/articles/1500005292701-%E5%B9%B4%E9%BD%A1%E9%99%90%E5%88%B6%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C"
+    }
+  };
+
+  function setLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("subtitle").textContent = t.subtitle;
+    document.getElementById("alert-title").textContent = t.alertTitle;
+    document.getElementById("alert-body").innerHTML = t.alertBody;
+    document.getElementById("age-notice").textContent = t.ageNotice;
+    document.getElementById("step1-title").textContent = t.step1Title;
+    document.getElementById("step1-desc").innerHTML = `${t.step1DescPrefix}<a id="step1-link" href="https://discord.com/app" target="_blank" rel="noopener noreferrer">${t.step1LinkText}</a>${t.step1DescSuffix}`;
+    document.getElementById("step1-note").textContent = t.step1Note;
+    document.getElementById("step2-title").textContent = t.step2Title;
+    document.getElementById("step2-desc").innerHTML = t.step2Desc;
+    document.getElementById("step3-title").textContent = t.step3Title;
+    document.getElementById("step3-desc").textContent = t.step3Desc;
+    document.getElementById("step3-path").innerHTML = t.step3Path;
+    document.getElementById("step3-note").textContent = t.step3Note;
+    document.getElementById("step4-title").textContent = t.step4Title;
+    document.getElementById("step4-desc").innerHTML = t.step4Desc;
+    document.getElementById("step4-toggle").textContent = t.step4Toggle;
+    document.getElementById("step5-title").textContent = t.step5Title;
+    document.getElementById("step5-desc1").innerHTML = t.step5Desc1;
+    document.getElementById("step5-desc2").textContent = t.step5Desc2;
+    document.getElementById("footer-label").textContent = t.footerLabel;
+
+    const footerLink = document.getElementById("footer-link");
+    footerLink.textContent = t.footerLinkText;
+    footerLink.href = t.footerLinkHref;
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setLanguage(btn.dataset.lang);
+    });
+  });
+</script>
+
+</body>
+</html>
